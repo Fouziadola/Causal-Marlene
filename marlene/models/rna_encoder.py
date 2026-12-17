@@ -29,4 +29,4 @@ class RNAEncoder(nn.Module):
         h = self.projection(x)
         h = self.norm(h)
         h = h + self.refinement(h)
-        return self.activation(h)\n
+        return self.activation(h)

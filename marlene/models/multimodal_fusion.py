@@ -21,4 +21,4 @@ class MultiModalFusion(nn.Module):
         combined = torch.cat([rna, atac], dim=-1)
         alpha = self.gate(combined)
         fused = alpha * rna + (1 - alpha) * atac
-        return self.norm(fused)\n
+        return self.norm(fused)

@@ -35,4 +35,4 @@ class ATACEncoder(nn.Module):
         h = self.projection(gene_accessibility.unsqueeze(-1))
         h = self.norm(h)
         h = h + self.refinement(h)
-        return self.activation(h)\n
+        return self.activation(h)

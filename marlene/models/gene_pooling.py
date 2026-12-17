@@ -21,4 +21,4 @@ class GeneWisePooling(nn.Module):
         weights = torch.softmax(scores, dim=0)
         pooled = (weights * x).sum(dim=0)
         output = self.projection(pooled)
-        return self.norm(output)\n
+        return self.norm(output)
