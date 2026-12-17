@@ -39,8 +39,16 @@ class MarleneMultiOmics(nn.Module):
         n_seeds: int = 16,
         sparse_q: float = 0.98,
         n_hidden=None,
+        modality="combined",
     ):
         super().__init__()
+
+        if modality not in ("combined", "rna", "atac"):
+            raise ValueError(
+                "modality must be 'combined', 'rna', or 'atac'."
+            )
+
+        self.modality = modality
 
         self.n_genes = n_genes
         self.n_peaks = n_peaks
@@ -112,13 +120,19 @@ class MarleneMultiOmics(nn.Module):
             if rna.shape[0] != atac.shape[0]:
                 raise ValueError("RNA and ATAC cells must be paired in the same order.")
 
-            rna_features = self.rna_encoder(rna)
-            atac_features = self.atac_encoder(atac, peak_to_gene)
+            if self.modality == "rna":
+                gene_features = self.rna_encoder(rna)
 
-            fused_features = self.fusion(rna_features, atac_features)
+            elif self.modality == "atac":
+                gene_features = self.atac_encoder(atac, peak_to_gene)
+
+            else:
+                rna_features = self.rna_encoder(rna)
+                atac_features = self.atac_encoder(atac, peak_to_gene)
+                gene_features = self.fusion(rna_features, atac_features)
 
             # (genes, n_seeds)
-            h = self.gene_pooling(fused_features)
+            h = self.gene_pooling(gene_features)
 
             # Temporal evolution of query and key weights
             h_pool = self.topk(h)
