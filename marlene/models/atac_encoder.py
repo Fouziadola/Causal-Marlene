@@ -31,13 +31,7 @@ class ATACEncoder(nn.Module):
         if peak_to_gene.shape != (self.n_peaks, self.n_genes):
             raise ValueError("Incorrect peak-to-gene matrix shape")
         peak_to_gene = peak_to_gene.to(device=atac.device, dtype=atac.dtype)
-        if peak_to_gene.layout != torch.strided:
-            gene_accessibility = torch.sparse.mm(
-                peak_to_gene.transpose(0, 1),
-                atac.transpose(0, 1)
-            ).transpose(0, 1)
-        else:
-            gene_accessibility = atac @ peak_to_gene
+        gene_accessibility = atac @ peak_to_gene
         h = self.projection(gene_accessibility.unsqueeze(-1))
         h = self.norm(h)
         h = h + self.refinement(h)
