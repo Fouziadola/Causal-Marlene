@@ -1,0 +1,2 @@
+query_gene,key_gene,difference_E2_minus_Vehicle,TRRUST_match,RegNetwork_match
+PBX1,GINS2,0.26095915,No match,Query -> Key
